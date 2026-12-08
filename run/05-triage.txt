@@ -108,13 +108,15 @@ so both are leads (1C), not rows.
 SAME ROLE UNDER A DIFFERENT KEY
 -------------------------------------------------------------------------------
 
-One role reaches this pass under two titles, so it takes two rows. Mecka's own
+One role reaches this pass under two titles, so it took two rows. Mecka's own
 Ashby board titles it Teleop Networking Engineer (seg2); LinkedIn's posting
 (li2) adds a subtitle, Teleop Networking Engineer, Real-Time Systems & Latency.
 Same company, same CAD 155,000-185,000 band, same low-latency video transport.
-The subtitle is not a location or remote suffix, so the keys differ and both
-are appended, ledger lines 249 and 250, each naming the other, both tier 3. In
-Step 5, decide one and give the other the same status.
+The subtitle is not a location or remote suffix, so the keys differed and both
+were appended, ledger lines 249 and 250, both tier 3. The LinkedIn row was
+removed from the ledger after this pass, as a duplicate, so the role is line
+249 alone, whose notes name the LinkedIn title and its URL, and the three rows
+after it moved up a line. In Step 5, decide that one row.
 
 Three postings match one row of a set the ledger already holds under different
 titles, so nothing is appended. Autodesk's Principal Software Developer is
@@ -511,10 +513,10 @@ OK | SideFX - 3D Software Developer | new, line 246 | C++ and Python gated, mid-
 OK | AMD - Principal Software Development Engineer | new, line 247 | Principal native GPU graphics seat
 OK | Metafold 3D - Intermediate Software Developer — Geometry & Engineering Applications | new, line 248 | intermediate title, geometry role unread
 OK | Mecka - Teleop Networking Engineer | new, line 249 | transport networking, C++ or Rust
-OK | Mecka - Teleop Networking Engineer, Real-Time Systems & Latency | new, line 250 | transport networking, C++ or Rust
-OK | AeroVect - Senior Backend Engineer | new, line 251 | backend seat, video only preferred
-OK | Semperis - Senior Android Software Engineer | new, line 252 | native Android, none on resume
-OK | Gazer Monitoring Inc - Senior Computer Vision Engineer | new, line 253 | computer vision seat, band under
+OK | Mecka - Teleop Networking Engineer, Real-Time Systems & Latency | removed, was line 250, a duplicate of line 249 | transport networking, C++ or Rust
+OK | AeroVect - Senior Backend Engineer | new, line 250 | backend seat, video only preferred
+OK | Semperis - Senior Android Software Engineer | new, line 251 | native Android, none on resume
+OK | Gazer Monitoring Inc - Senior Computer Vision Engineer | new, line 252 | computer vision seat, band under
 
 The close calls:
   - NearSource's work is the visualization core: React and TypeScript with
