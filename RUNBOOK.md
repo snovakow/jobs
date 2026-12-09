@@ -45,10 +45,11 @@ and reviews the pass at the end.
      /executioner
      ```
      If you already know the pass should start at Step 1, or at Step 2, enter the `/executioner Scratch` or `/executioner Fresh` below in its place.
-   - Name the thread. Enter:
+   - Name the thread, where its message opens with a `/rename`. Enter that block, such as:
      ```
      /rename executioner
      ```
+     If it gives a second `/rename`, for the /executioner-guide thread, enter that one there, where you run one.
    - Read where it says the pass stands.
    - If it says Step 1 is not due, and one of Step 1's triggers applies, enter:
      ```
@@ -69,7 +70,7 @@ and reviews the pass at the end.
      /executioner Start
      ```
 2. Run each step it hands you
-   - Do what its message says, in the thread it names.
+   - Do what its message says, in the thread it names. Its Pending line, above the effort at the end, gives the step in one line.
    - When that's done, come back to this thread and set the effort its message gives at the end, such as `high`.
    - Then enter the Continue its message gives at the end, such as:
      ```
@@ -118,7 +119,7 @@ Optional, alongside Running a pass from one thread. Runs in a Claude Code thread
      /executioner-guide
      ```
    - Set the model and effort, as its reply opens by saying.
-   - Name the thread. Enter:
+   - Name the thread. Enter the `/rename` its reply opens with, such as:
      ```
      /rename executioner-guide
      ```
