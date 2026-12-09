@@ -28,6 +28,19 @@ earlier message, work done here or a summary carried over from a longer
 context, stop before anything is read or run, and say to start a new
 thread with `/commit` as its first message.
 
+The frontmatter fixes Opus at Max effort for the turn this command starts
+and for no later one. A turn that opens later, whatever opens it, runs at
+the thread's setting, so keep the run in its first turn, and at the start
+of every later turn, before anything else, check that setting:
+`echo $CLAUDE_EFFORT` prints the effort, and there is no model variable, so
+go by your own identity. On any model but Opus, or below max, with judgment
+still ahead, any of steps 1 to 4, or a message or a README edit still to
+write: do nothing else, name the model or effort to set, and say to enter
+again what the user entered. With only the planned commits to make and
+step 6 ahead: go on, and say in the report from which step the run was at
+which setting. The user is asked only where it changes what the review is
+worth, and never before a run.
+
 ## 1. Stage everything but a pass's files
 
 First run `git status`. Stop and say why if it reports a merge, rebase or
