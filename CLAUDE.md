@@ -12,7 +12,10 @@ A job search run as a playbook of prompts, with Claude Code as home base.
   LinkedIn and Indeed runs, from the 02-* file Step 1 built from it. A
   prompt changes in the playbook, never in a command.
 - Add a rule to RUNBOOK.md, the playbook or a command for a snag in a pass
-  only when nothing later in the pass already catches it.
+  only when nothing later in the pass already catches it. A later step
+  catches a snag when it puts it right, or hands it to me to put right,
+  before the pass's last save. What stays wrong in a committed file after
+  that save was not caught.
 - `root/ledger.csv` only grows. Triage appends rows, and never rewrites a
   row it did not add this pass. Outside triage, append only the rows Step
   5's ANOTHER ROLE WORTH PURSUING describes, and in an existing row change
