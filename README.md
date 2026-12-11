@@ -32,10 +32,10 @@ revised resume, a new target, or a segment the sweep keeps leaving thin. It
 reads the resume, writes a positioning read — the job titles, search
 keywords, LinkedIn descriptions and target companies that fit — and turns it
 into three standalone search prompts. A re-run reworks the searches that
-have been finding little: those triage names, and any segment a small
-program counts as thin over a full round of passes, the latest ones that
-between them reached every target company the segment lists. Every pass
-after that is Steps 2 to 5.
+have been finding little or missing the roles I add myself: those triage
+names, and any segment a small program counts as thin over a full round of
+passes, the latest ones that between them reached every target company the
+segment lists. Every pass after that is Steps 2 to 5.
 
 | Step | Command | Where it runs | Produces |
 | --- | --- | --- | --- |
@@ -95,11 +95,13 @@ gives the same advice for any lower-tier role I choose to apply to. Across the
 whole pass it reports which missing skills keep coming up, and it reads my past
 decisions back against its tiers to show where its ranking and my choices
 disagree, and which searches find postings I go on to apply to, so the next
-setup can rework a search that rarely does. A small program checks its inputs
-before it ranks and the ledger after it writes, and the reply ends with what
-those checks found and any fix they call for, then with any rule of its prompt
-that made it write something the files contradict, for me to read before the
-triage is saved.
+setup can rework a search that rarely does. It reads the roles I add myself
+too, for what kept each out of the searches, so that the next setup can rework
+a search that missed them, or I can change the rule of mine that kept them
+out. A small program checks its inputs before it ranks and the ledger after it
+writes, and the reply ends with what those checks found and any fix they call
+for, then with any rule of its prompt that made it write something the files
+contradict, for me to read before the triage is saved.
 
 **Applying** is manual. So is deciding whether a posting is applied, closed or
 skipped; triage only ranks. Claude Code records a decision in the ledger when
