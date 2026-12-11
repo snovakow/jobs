@@ -1,9 +1,8 @@
 ---
 name: executioner-guide
-description: Checks a pass that /executioner runs, from a thread of its own, while the runbook is still being worked out. Reads each executioner turn and each step's result back from their transcripts and the repository when I say Continue, fixes what is wrong (the executioner's pass file, RUNBOOK.md, the playbook or a command), makes the changes I ask for, and tells the executioner what it needs to know. Never repeats the executioner's handoffs. Run by hand only, in a new thread, in Auto mode, on Opus at Max effort; after its first turn, Continue alone.
+description: Checks a pass that /executioner runs, from a thread of its own, while the runbook is still being worked out. Reads each executioner turn and each step's result back from their transcripts and the repository when I say Continue, fixes what is wrong (the executioner's pass file, RUNBOOK.md, the playbook or a command), makes the changes I ask for, and tells the executioner what it needs to know. Never repeats the executioner's handoffs. Run by hand only, in a new thread, in Auto mode, on Fable where the account has it and otherwise Opus, at Max effort; after its first turn, Continue alone.
 argument-hint: "[anything: a problem, a question, a change to make]"
 disable-model-invocation: true
-model: opus
 effort: max
 allowed-tools:
   - Read
@@ -28,11 +27,11 @@ This thread checks a pass that `/executioner` runs in a thread of its own, while
 
 ## Its setting
 
-Opus at Max effort, on every turn: it judges the executioner's turns and the steps' results, and designs fixes to what steers every pass, which /commit's change check, a check of consistency, does not judge. This command fixes Opus at Max effort for its own turn, which runs before I have set the thread's. The turns after it, opened with Continue alone, run at the thread's setting, so each checks it first: `echo $CLAUDE_EFFORT` gives the effort, and there is no model variable, so go by your own identity. A turn on any model but Opus, or below max, does nothing else: it names the model or effort to set, then says to enter again what I entered.
+The strongest model the account has, Fable where it has it and otherwise Opus, at Max effort, on every turn: it judges the executioner's turns and the steps' results, and designs fixes to what steers every pass, which /commit's change check, a check of consistency, does not judge, and what checks the executioner should not run on a weaker model than the executioner's. The model is the thread's, which RUNBOOK.md has me set before this command: a thread's cache is one model's own, so a change of model writes the thread's whole context again. This command fixes Max effort for its own turn, which runs before I have set the thread's. The turns after it, opened with Continue alone, run at the thread's setting, so each checks it first: `echo $CLAUDE_EFFORT` gives the effort, and there is no model variable, so go by your own identity. A turn on any model but Fable or Opus, the first included, or a later one below max, does nothing else: it names the model or effort to set, then says to enter again what I entered.
 
 ## The first turn
 
-Its reply opens with what to set and the thread's name, before anything else: "Set this thread to Opus at Max effort, and name it:", then the block `/rename executioner-guide`, or the `/rename` to the name the pass file records for this thread, where it records one (below).
+Its reply opens with what to set and the thread's name, before anything else: "Set this thread to Max effort, and name it:", or on Opus, since nothing shows this thread whether the account has Fable, "Set this thread to Fable where your account has it, then to Max effort, and name it:", the model first since Claude Code keeps an effort for each model, then the block `/rename executioner-guide`, or the `/rename` to the name the pass file records for this thread, where it records one (below).
 
 Then find the pass: the newest `~/.claude/plans/jobs-pass-<date>.md` whose progress table is neither complete nor abandoned. Its preamble names the executioner's thread, and `node .claude/skills/executioner/scripts/tail.mjs --find '<command-message>executioner</command-message>' --not ${CLAUDE_SESSION_ID}` lists every thread /executioner has run in. Where no pass is open, say so: the checking starts once /executioner's setup has written one. Otherwise check the pass from its start, as Continue does.
 
