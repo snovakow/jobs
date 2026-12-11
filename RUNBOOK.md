@@ -35,7 +35,7 @@ and reviews the pass at the end.
 
 | Setting | Model | Effort |
 | --- | --- | --- |
-| Recommended | Opus | high |
+| Recommended | Fable, or Opus where your account has no Fable | high |
 
 1. Start it
    - Start a new Claude Code thread, in Auto mode.
@@ -50,6 +50,10 @@ and reviews the pass at the end.
      /rename executioner
      ```
      If it gives a second `/rename`, for the /executioner-guide thread, enter that one there, where you run one.
+   - If it gives `/model fable`, and your account has Fable, enter it in this thread:
+     ```
+     /model fable
+     ```
    - Read where it says the pass stands.
    - If it says Step 1 is not due, and one of Step 1's triggers applies, enter:
      ```
@@ -110,15 +114,16 @@ Optional, alongside Running a pass from one thread. Runs in a Claude Code thread
 
 | Setting | Model | Effort |
 | --- | --- | --- |
-| Recommended | Opus | Max |
+| Recommended | Fable, or Opus where your account has no Fable | Max |
 
 1. Start it
    - Start a new Claude Code thread, in Auto mode.
+   - Set the model.
    - Enter:
      ```
      /executioner-guide
      ```
-   - Set the model and effort, as its reply opens by saying.
+   - Set the model where its reply names one, then the effort, as its reply opens by saying.
    - Name the thread. Enter the `/rename` its reply opens with, such as:
      ```
      /rename executioner-guide
