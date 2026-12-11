@@ -1,6 +1,6 @@
 ---
 name: changecheck
-description: The review /commit runs before it commits. Checks the staged change to the playbook, RUNBOOK.md, CLAUDE.md or a command against the rest of the system, in a fresh context at Max effort, and changes nothing. Only /commit runs it.
+description: The review /commit runs before it commits, and that the thread that made a change runs before it hands over /commit. Checks a change to the playbook, RUNBOOK.md, CLAUDE.md or a command against the rest of the system, in a fresh context at Max effort, and changes nothing. /commit runs it on what it has staged; a thread that made a change runs it with the argument `working tree`.
 user-invocable: false
 context: fork
 model: opus
@@ -10,20 +10,37 @@ allowed-tools:
   - Bash(git diff *)
   - Bash(git show *)
   - Bash(git log *)
+  - Bash(git ls-files *)
   - Bash(python3 "${CLAUDE_SKILL_DIR}/../../scripts/prompt.py" *)
 disallowed-tools: Edit, Write, NotebookEdit
 ---
 
 # Change check
 
-The review `/commit` runs before it commits: a fresh read of what it has
-staged, by a model that did not make the change. `/save` commits a pass's
-own files, so everything staged here changes what steers every pass. It
-fixes nothing: change no file. Your last message is its REPORT, in full.
+The review `/commit` runs before it commits, and that the thread that made
+a change runs before it hands over `/commit`: a fresh read of the change,
+in a context that did not make it. `/save` commits a pass's own files, so
+everything checked here changes what steers every pass. It fixes nothing:
+change no file. Your last message is its REPORT, in full.
 
-The change is what `git diff --cached` shows, and `git diff --cached --stat`
-lists its files. If nothing is staged, say so and stop. Read the whole
-change, then read, as they now stand, the files it touches and the files
+Arguments: $ARGUMENTS
+
+Without the argument `working tree`, as `/commit` runs it, the change is
+what `git diff --cached` shows, and `git diff --cached --stat` lists its
+files. If nothing is staged, say so and stop. With the argument
+`working tree`, the change is what `/commit` would stage: every change to a tracked file
+since HEAD, and every untracked file, which is new and read whole, leaving
+out a pass's files, which `/save` commits. These show it:
+
+```bash
+git diff HEAD --stat -- . ':!run' ':!root/ledger.csv' ':!root/01-positioning.txt' ':!root/02-*.txt' ':!root/resume.pdf'
+git diff HEAD -- . ':!run' ':!root/ledger.csv' ':!root/01-positioning.txt' ':!root/02-*.txt' ':!root/resume.pdf'
+git ls-files --others --exclude-standard -- . ':!run' ':!root/ledger.csv' ':!root/01-positioning.txt' ':!root/02-*.txt' ':!root/resume.pdf'
+```
+
+If they show nothing, say so and stop.
+
+Read the whole change, then read, as they now stand, the files it touches and the files
 that name what it touches: `root/00-playbook.txt`, RUNBOOK.md, CLAUDE.md,
 and the commands under `.claude/skills/` with their scripts. README.md is
 `/commit`'s to keep true after this check; read it only for check 7.
