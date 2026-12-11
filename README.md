@@ -97,7 +97,9 @@ decisions back against its tiers to show where its ranking and my choices
 disagree, and which searches find postings I go on to apply to, so the next
 setup can rework a search that rarely does. A small program checks its inputs
 before it ranks and the ledger after it writes, and the reply ends with what
-those checks found and any fix they call for.
+those checks found and any fix they call for, then with any rule of its prompt
+that made it write something the files contradict, for me to read before the
+triage is saved.
 
 **Applying** is manual. So is deciding whether a posting is applied, closed or
 skipped; triage only ranks. Claude Code records a decision in the ledger when
@@ -244,11 +246,14 @@ tokens. After the steps it reviews the pass beside earlier ones and proposes
 changes to the runbook, the playbook, the commands and itself, each with the
 evidence behind it and the measure that will show whether it worked; it makes
 only those I approve, and `/commit` reviews them like any other change. A
-problem it has watched is proposed or retired once a second pass shows it,
-and it counts the changes it proposed against those raised elsewhere, so that
-what its reviews missed shows. It keeps the pass's progress in a file outside
-the repository, and its review of the pass in `run/06-retrospective.txt`,
-which the next pass's executioner starts from.
+problem it has watched is proposed or retired once a second pass shows it, but
+a rule that made a step write what the step could see was wrong, such as one
+triage objects to, is never only watched: a change to it is proposed, since the
+rule would write the same wrong again. It also counts the changes it proposed
+against those raised elsewhere, so that what its reviews missed shows. It keeps
+the pass's progress in a file outside the repository, and its review of the
+pass in `run/06-retrospective.txt`, which the next pass's executioner starts
+from.
 
 While the runbook is still being worked out, one more thread, started with
 `/executioner-guide`, checks each step and each of the executioner's reviews
