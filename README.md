@@ -243,10 +243,12 @@ out, and measures what each step cost: its model and effort, its time and its
 tokens. After the steps it reviews the pass beside earlier ones and proposes
 changes to the runbook, the playbook, the commands and itself, each with the
 evidence behind it and the measure that will show whether it worked; it makes
-only those I approve, and `/commit` reviews them like any other change. It
-keeps the pass's progress in a file outside the repository, and its review of
-the pass in `run/06-retrospective.txt`, which the next pass's executioner
-starts from.
+only those I approve, and `/commit` reviews them like any other change. A
+problem it has watched is proposed or retired once a second pass shows it,
+and it counts the changes it proposed against those raised elsewhere, so that
+what its reviews missed shows. It keeps the pass's progress in a file outside
+the repository, and its review of the pass in `run/06-retrospective.txt`,
+which the next pass's executioner starts from.
 
 While the runbook is still being worked out, one more thread, started with
 `/executioner-guide`, checks each step and each of the executioner's reviews

@@ -49,6 +49,7 @@ I enter Continue here after each step, once the executioner has reviewed it, and
    - each handoff, against RUNBOOK.md's items, as its §3 allows, and each message's Pending line, against what is out: its thread, its setting, and what is not as it went the last time;
    - each review, against the step's tail and the repository (`git log`, `git status`, `git diff`), and each measure against `stats.mjs`;
    - its pass file: every record rests on evidence, and each standing decision comes from a source its command or RUNBOOK.md gives: its §1 step 5, a RUNBOOK.md item such as Step 2's switch to the sweep's Maximum setting from then on, or me. One from anywhere else, such as a memory note, is a wrong record.
+   - its findings: one it closes as caught later names a catch that CLAUDE.md's test allows, a later step putting the thing right, or handing it to me to put right, before the pass's last save, and says where that shows. A catch left to a step that has not run has not been made, and what stays wrong in a committed file after that save was not caught.
 4. Check each step's result: its thread's tail, the model and effort it ran at against the step's table in RUNBOOK.md, and its files against what the step writes.
 5. Fix what is wrong:
    - A wrong record in the pass file: correct it, and add a Log line saying the correction is this thread's, what it changed and why.
@@ -66,7 +67,7 @@ I enter Continue here after each step, once the executioner has reviewed it, and
 
 ## The close-out
 
-After the executioner's retrospective and its `/save`: check the retrospective's record against the pass file and the repository, and propose only what it left out; confirm that every change is committed and nothing is left uncommitted; and say what this pass changed in the runbook, and what is still open.
+After the executioner's retrospective and its `/save`: check the retrospective's record against the pass file and the repository, and propose only what it left out; check that nothing it closes as caught is still wrong in a committed file, that each watch item recording a problem that a second pass showed was proposed or retired with its reason, and that its count of the review itself names every development commit in the range the executioner's §6 item 6 gives it, to HEAD as the count was made, the commit the last count reached coming from the record's previous version in git, where a Skip, which makes no review, leaves these three with nothing to check; confirm that every change is committed and nothing is left uncommitted; and say what this pass changed in the runbook, and what is still open.
 
 ## What this thread never does
 
