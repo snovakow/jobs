@@ -447,6 +447,8 @@ Runs in Claude Code.
    - Keep this thread for Step 5.
 3. Read its reply
    - If the To do line in the CHECKS block at its end names anything, do it.
+   - Read the Objections line after the To do line. If it names a rule, do
+     what "Triage's Objections line names a rule" says, now.
    - If the ranking shows one of the triage problems under If something goes
      wrong, make its fix now.
 4. Save the triage
@@ -626,6 +628,17 @@ You, with Claude Code, in the triage thread.
   Dedupe as item 1 says, and re-rank.
   ```
 - Once the triage is saved, set the row that repeats it to applied in Step 5.
+
+### Triage's Objections line names a rule
+
+- If you don't agree with it, leave it.
+- If you do, before Step 4 saves the triage, in the triage thread, at Max
+  effort, enter the following. If you agree with only some of the rules it
+  names, add a line naming each of those:
+  ```
+  Write what the files show in place of what the rules your Objections line names made you write, and re-rank. Where rules are named below, do it for those alone.
+  ```
+- Once the triage is saved, decide the roles it names in Step 5 instead.
 
 ### A ledger row's notes don't start with a status token
 

@@ -15,7 +15,9 @@ A job search run as a playbook of prompts, with Claude Code as home base.
   only when nothing later in the pass already catches it. A later step
   catches a snag when it puts it right, or hands it to me to put right,
   before the pass's last save. What stays wrong in a committed file after
-  that save was not caught.
+  that save was not caught. Correcting a rule that, followed as written,
+  made a step write, as fact, what it could see was wrong adds no rule for
+  a snag, however it was caught.
 - `root/ledger.csv` only grows. Triage appends rows, and never rewrites a
   row it did not add this pass. Outside triage, append only the rows Step
   5's ANOTHER ROLE WORTH PURSUING describes, and in an existing row change
