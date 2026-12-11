@@ -293,11 +293,11 @@ ROOT FOLDER — root/, permanent. Nothing here is dated or duplicated.
   FILE | WRITTEN BY | READ BY
   ---------------------------------------------------------------------------
   resume.pdf | you | Steps 1, 2 and 4, and Step 5 when it adds a role
-  00-playbook.txt | this file | Step 1, and each command that takes its prompt from it
+  00-playbook.txt | this file | Step 1; Step 4, for the Step 1 prompt in its item 2b; and each command that takes its prompt from it
   01-positioning.txt | Step 1 | Step 4
-  02-sweep.txt | Step 1 | Step 2
-  02-linkedin.txt | Step 1 | Step 3
-  02-indeed.txt | Step 1 | Step 3B
+  02-sweep.txt | Step 1 | Step 2; Step 4, for its item 2b
+  02-linkedin.txt | Step 1 | Step 3; Step 4, for its item 2b
+  02-indeed.txt | Step 1 | Step 3B; Step 4, for its item 2b
   ledger.csv | Step 1, once, empty; then Step 4 and you | Step 4, every pass
 
 RUN FOLDER — run/, where a pass's result files go.
@@ -346,6 +346,7 @@ ledger.csv columns:
     tells you which searches are earning their place: triage's item 2b
     counts each one's rows against your applications, and Step 1 reworks
     the searches it names.
+    A row whose source is hand records a role no run put in the ledger, so item 2b reads those rows too, for what kept each out of the searches, and Step 1 weighs what it says they missed.
   tier is one of: 1, 2, 3
   status is one of: new, applied, closed, skipped — defined under
     STATUS VALUES below
@@ -484,6 +485,8 @@ LinkedIn description, or a segment's keywords and targets — and weigh any
 kind of role it says the positioning under-ranks, unless a rule above rules
 that kind out; then say so in item 4, since only I change those rules. Say
 in the thread what you changed for either.
+
+Where item 2b also reads the roles I added to the ledger by hand, weigh what it says the searches missed. This paragraph governs the rework that read asks for, in place of the one above, which still governs the rest of item 2b. That read asks for a search to be reworked for a kind of role only where it says re-running Step 1 is the fix for that kind in that search: rework the search so that it would capture roles of that kind, unless a rule keeps the kind out of the search, whether of this prompt, of a template you copy or of a segment's definition; then leave the search as the rule has it, and name the rule in item 4, since only I change it. Where it says a kind is no miss, that a search as it stands would capture a kind, or that my own rules keep a kind out of a search, it asks for no rework there. Say in the thread what you changed for it.
 
 The SWEEPS block that comes with this prompt counts each segment's rows in
 the sweep's file from each pass, as committed before its link check, and
@@ -1265,8 +1268,8 @@ is worth running before settling on Fable. Either way it runs at Max effort,
 which /triage sets — this is where a model that wants to please you will
 quietly inflate Tier 1 to six roles when the honest answer is two.
 
-/triage reads this pass's run files, the resume, the ledger and
-01-positioning.txt from the repository; nothing is attached.
+/triage reads this pass's run files, the resume, the ledger,
+01-positioning.txt, the three 02-* prompt files and the Step 1 prompt above from the repository; nothing is attached.
 
 A missing file is a run you didn't get to. A run rewrites its file, so the
 checks that come with /triage tell this pass's files from ones an earlier
@@ -1454,6 +1457,8 @@ missing.
    Name too any search that found nothing. This is a report on past passes;
    it does not change how you rank this one.
 
+   The rows whose source is hand, left out above, are roles I found and added myself. Read them as a group, every one at any status, or say there are none. Count my applications to them, beside my applications to rows the searches found that were first seen on or after the earliest hand row's first_seen. Name the kinds of role among them. For each row, say which of the searches, as they stand in root/02-sweep.txt, 02-linkedin.txt and 02-indeed.txt, could have captured it, and what kept it out, from those files, from the Step 1 prompt in root/00-playbook.txt, which writes them, and from what this pass's result files show of the role. Then say, for each kind, which of these holds, search by search where the searches differ: I went on to skip most of its rows, so it is no miss; the searches as they stand would capture it, naming them, so no re-run is needed; re-running Step 1 is the fix, naming the searches the re-run should rework to capture it; or my own rules keep it out, naming the rule, which only I change. Such a rule is one this playbook sets for the searches and Step 1 follows as written: a template's rule or a segment's definition, which the 02-* files carry, or a rule the Step 1 prompt sets on what a search may aim at or contain. This too is a report on past passes, and does not change how you rank this one.
+
 3. For each Tier 1 role: which three resume bullets to lead with, what to
    cut, and the one line the cover letter or application note should open
    with. Be specific to that posting's language. Where it touches native
@@ -1585,6 +1590,8 @@ again counts as changed. A role triage ranked wrong once it is saved is decided
 in Step 5 instead.
 
 The CHECKS block ends with an Objections line because a rule of the prompt can make triage write, as fact, what the files in front of it contradict, where no one reads it before the save. Over seven passes, triage wrote into the notes of fourteen rows that it had kept each apart from a row it took for the same role, or likely so, because the dedupe key would not match them, and nothing asked anyone to read those notes, though some named what a file states outright, such as the same job id on both postings, a case item 1 has since come to match. The line is for facts like those, never for what the files only suggest: item 1 keeps postings that only look alike apart, since two openings filed as one cost more than two rows for one, as DEDUPE KEY says. Triage still follows the rule, so its files stay what the prompt says, and the line puts the rule before you while a re-rank can still write what the files show, as RUNBOOK.md's entry for the line has you ask where you agree with it. Once the triage is saved, the roles it names are decided in Step 5, as a role ranked wrong is. The line takes facts, never tiers: item 2's ranking rules are yours, and item 2b already reads triage's tiers back against your decisions, so a line open to tiers would become a way to argue rankings up.
+
+Item 2b reads the rows you add by hand as a group because they show what the searches miss. Of the eight applications to rows first seen from 2026-10-22, the day the first hand row went in, to the pass of 2026-11-22, six went to roles you added by hand, and three of those six were cards a LinkedIn run saw and left unopened, which triage listed as leads. Step 1 reads item 2b for what to change in the searches, and item 2b was told to leave hand rows out, so nothing asked Step 1 to weigh them; the next Step 1 read them on its own, and named the rules of this playbook that keep their kind out of every search. They stay out of the count against triage's tiers, since you set those tiers, and item 2b reads them instead for what the searches missed. It reads every hand row, at any status, rather than only those added since the searches last changed, the window SOURCES counts in: a Step 5 adds its rows after its pass's runs, so that window would drop them, before any triage had read them, whenever the next pass opened with a Step 1 that changed the searches; and hand rows are few. Each is read against the searches as they stand, so that once a re-run has reworked the searches to capture a kind, its rows stop calling for Step 1 every pass, and a kind you went on to skip is no miss. Applications to rows the searches found are counted from the first hand row's first_seen, so that both counts cover the same passes. What kept a role out may be a search's keywords, description or target companies, which a re-run of Step 1 rewrites, or a rule of this playbook that the searches follow as written, in a template, a segment's definition or the Step 1 prompt, which only you change. Triage reads the Step 1 prompt as well as the 02-* files, since such a rule may sit in either, and item 2b says which kept each kind out, so that Step 1 reworks only what a re-run can fix, and a rule that keeps a kind out comes to you, to keep or change as you choose, since no step changes it.
 
 A Tier 1 of two or three roles is normal and healthy; past passes produced
 two to five. A Tier 1 of eight is the model pleasing you, and padding Tier 1
@@ -1719,7 +1726,7 @@ any other row, and leave its tier at 3: that column is triage's output and
 the only record of what the ranking said. A row reading tier 3 with status
 applied is correct and ought to look odd.
 
-That odd-looking row is the point. Triage reads every decided row back
+That odd-looking row is the point. Triage reads every decided row a search found back
 against its tier each pass (item 2b) and names the kinds of role where your
 decisions and its tiers disagree. One override is noise. Three or four of one
 kind across consecutive passes means the sweep file or the positioning is
