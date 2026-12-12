@@ -1,5 +1,5 @@
 PASS RETROSPECTIVE
-The pass of 2026-11-22, with the pass of 2026-10-27 to 2026-10-28 as its baseline; HEAD a807029 at its setup; executioner thread 9a1bb8f9, with the /executioner-guide thread 2afb49a9 alongside. Step 5 was left to the person, to do by hand after this review.
+The pass of 2026-11-22, with the pass of 2026-10-27 to 2026-10-28 as its baseline; HEAD a807029 at its setup; executioner thread 9a1bb8f9, with the /executioner-guide thread 2afb49a9 alongside. Step 5 was left to the person, to do by hand after this review. Amended on 2026-12-11, after the review, with the triage's cost (MEASURES row 4). 4537178 of 2026-12-08 removed a duplicate ledger row by hand and renumbered run/05-triage.txt, with no step run, so this review stands for the pass.
 
 MEASURES
 step | thread | setting handed over | ran at | active time | typed | output tokens (thinking) | cache read | recorded cost | compactions and stops | result
@@ -10,7 +10,7 @@ step | thread | setting handed over | ran at | active time | typed | output toke
 2B Link check | 08d07d78 | Recommended: Opus, xhigh effort | Opus at xhigh; /diffcheck on Opus at max | 18m over 2 turns | @browser, /linkcheck | 51,388 (16,175); /diffcheck 10,105 (5,000) | 9,462,655; /diffcheck 301,478 | $4.85 | none; 1 tool error | 29 rows to 22: 7 closed, 2 moved; DIFF CHECK PASS
 3 LinkedIn | a6fe711d | Recommended: Opus, xhigh effort | Opus at xhigh; /capture at max | 26m over 3 turns | @browser, /linkedin, /capture | 104,174 (47,658) | 15,229,302 | $7.49 | none; 1 tool error | 22 rows (li1 6, li1b 5, li3 11, li2 5, li4 3); CAPTURE CHECK PASS
 3B Indeed | 9197c637 | Recommended: Opus, xhigh effort | Opus at xhigh; /capture at max | 14m over 4 turns | @browser, /indeed, /capture, 1 other | 74,079 (25,724) | 6,051,564 | $4.04 | none | 7 rows; CAPTURE CHECK PASS
-4 Triage | fd11597d | Recommended: Opus, Max effort; the person chose the Maximum | Fable at max; /save on Haiku at low | 29m over 2 turns | /triage, /save | 201,342 (157,143) | 4,301,025 | not recorded: the thread is still open, and no recorded Fable thread gives a rate to estimate from | none | 22 rows appended (tier 1 3, tier 2 7, tier 3 12); CHECKS ok, To do nothing; saved 3023943
+4 Triage | fd11597d | Recommended: Opus, Max effort; the person chose the Maximum | Fable at max; /save on Haiku at low | 29m over 2 turns | /triage, /save | 201,342 (157,143) | 4,301,025 | none recorded: Claude Code wrote no cost for the thread; near $12 to $14 by estimate, from its tokens, 394,049 of them written to the cache, at the rates the recorded costs of two later Fable threads give (dfe0b2a7, 1e1bebe4) | none | 22 rows appended (tier 1 3, tier 2 7, tier 3 12); CHECKS ok, To do nothing; saved 3023943
 5 Apply | not run | the triage thread at medium effort | - | - | - | - | - | - | - | left to the person, to do by hand after this review
 Executioner | 9a1bb8f9 | Recommended: Opus, high effort | Opus at high x70, xhigh x24 (the setup, at the thread's default, and the triage review); max for this review | 41m over 23 turns to this review (16 entered, 7 the guide's messages) | /executioner x11, /rename, 4 other | 122,848 (67,500) | 23,771,672 | not recorded: the thread is still open; near $13 to this review by recorded Opus rates | none; 0 tool errors | routed every step, confirmed each in git, measured every thread; two wrong records, both corrected by the guide
 
@@ -58,7 +58,7 @@ Watch items:
 - Step 5 in the triage thread, its cost and its tier check: not measured two passes running.
 - The executioner's cost: near $13 this pass to its review, 41m over 23 turns.
 - The guide thread and the /commit runs (finding 10): near $30, and 8 /commit runs near $36 with 5 FAILs, this pass.
-- Triage on Fable (fd11597d): record its cost at the next setup, before its transcript's 30 days run out, for the Maximum's cost side.
+- Triage on Fable (fd11597d): its cost is recorded, on 2026-12-11 (MEASURES row 4): near $12 to $14 by estimate, against $12.29 recorded for the 2026-10-22 triage on Opus at Max effort and near $9 to $10 estimated for the 2026-10-28 one. Nothing is left to record.
 - Applications to hand rows (finding 9): 6 of 8 since 2026-10-22, for the aim trigger.
 - SOURCES: 02-sweep.txt changed in 4118531, so the next triage's SOURCES counts the sweep's rows from this pass; 02-linkedin.txt and 02-indeed.txt are unchanged since 74aa8b5.
 - A company with no careers page loses its row at the link check: seen again this pass (Caddie).
