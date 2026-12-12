@@ -39,7 +39,7 @@ A job search run as a playbook of prompts, with Claude Code as home base.
   pushed. A thread that makes such a change runs `changecheck` with the
   argument `working tree` before it hands over `/commit`, fixing each
   problem it fails on and running it again until it passes. It stops
-  short of a pass only for a problem it judges wrong, one wholly in a
+  short of a PASS only for a problem it judges wrong, one wholly in a
   change it did not make, or a second run in a row with no `CHANGE CHECK`
   line, and names each when it hands over `/commit`. `/verify` is Step 1B's
   check of the files setup writes, never a check to run before a commit.
