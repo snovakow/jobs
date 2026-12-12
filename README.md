@@ -241,7 +241,8 @@ weeks, so a longer gap between passes lets postings open and close unseen.
 A pass spans many threads, often over several days, so it can also be run from
 one more thread, started with `/executioner`, that keeps track of it. That
 thread runs none of the steps. It hands out each step, naming the thread it
-runs in, reads the step's result from that thread's transcript rather than
+runs in and the account's usage, so a step a usage limit could cut is started
+knowingly, reads the step's result from that thread's transcript rather than
 having me paste it, confirms the result with git before the next step goes
 out, and measures what each step cost: its model and effort, its time and its
 tokens. After the steps it reviews the pass beside earlier ones and proposes

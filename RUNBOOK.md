@@ -49,7 +49,7 @@ and reviews the pass at the end.
      ```
      /rename executioner
      ```
-     If it gives a second `/rename`, for the /executioner-guide thread, enter that one there, where you run one.
+     If it gives a `/rename` for the /executioner-guide thread, enter that one there, where you run one.
    - If it gives `/model fable`, and your account has Fable, enter it in this thread:
      ```
      /model fable
@@ -75,6 +75,11 @@ and reviews the pass at the end.
      ```
 2. Run each step it hands you
    - Do what its message says, in the thread it names. Its Pending line, above the effort at the end, gives the step in one line.
+   - If it says a usage window stands at 80% or more, take one of the ways on it gives: start the step now, at its Recommended setting where it offers that, or after the reset.
+   - If it gives `/model opus`, for this thread's model near its weekly limit, and you choose to switch, enter it when you come back to this thread, before you set the effort:
+     ```
+     /model opus
+     ```
    - When that's done, come back to this thread and set the effort its message gives at the end, such as `high`.
    - Then enter the Continue its message gives at the end, such as:
      ```
@@ -124,7 +129,7 @@ Optional, alongside Running a pass from one thread. Runs in a Claude Code thread
      /executioner-guide
      ```
    - Set the model where its reply names one, then the effort, as its reply opens by saying.
-   - Name the thread. Enter the `/rename` its reply opens with, such as:
+   - Name the thread, where its reply opens with a `/rename`, or, where it says the names are the executioner's to settle, with the one the executioner's setup message gives for this thread. Enter that block, such as:
      ```
      /rename executioner-guide
      ```
