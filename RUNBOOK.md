@@ -452,8 +452,12 @@ Runs in Claude Code.
    - Keep this thread for Step 5.
 3. Read its reply
    - If the To do line in the CHECKS block at its end names anything, do it.
+     For a source it says to re-run, do what "Triage holds a source out"
+     says.
    - Read the Objections line after the To do line. If it names a rule, do
      what "Triage's Objections line names a rule" says, now.
+   - If item 2b says a rule of yours keeps a kind of role out, do what
+     "Triage's item 2b names a rule of yours" says.
    - If the ranking shows one of the triage problems under If something goes
      wrong, make its fix now.
 4. Save the triage
@@ -517,7 +521,7 @@ You, with Claude Code, in the triage thread.
 4. Make the tier check
    - In the triage thread, enter:
      ```
-     Make the tier check: give each ledger row you ranked into a different tier this pass's tier, unless it was at applied or skipped before this pass and still is.
+     Make the tier check: give each ledger row you ranked into a different tier this pass's tier, unless it was at applied or skipped before this pass and still is, or its source is hand.
      ```
 5. Save the ledger
    - In any Claude Code thread, enter:
@@ -644,6 +648,41 @@ You, with Claude Code, in the triage thread.
   Write what the files show in place of what the rules your Objections line names made you write, and re-rank. Where rules are named below, do it for those alone.
   ```
 - Once the triage is saved, decide the roles it names in Step 5 instead.
+
+### Triage holds a source out
+
+- Before Step 4 saves the triage, re-run it or leave the gap:
+  - To re-run it, do Step 3's items 1 and 2 again, or Step 3B's for an
+    Indeed source, using item 3's Re-run on a FAIL as often as you choose.
+    Then, in the triage thread, at Max effort, enter:
+    ```
+    Read the result file the re-run wrote, from item 1 on, and re-rank.
+    ```
+  - To leave the gap, go on to the save.
+- Once Step 4 has saved the triage, if a source is still held out, in a
+  new Claude Code thread on Sonnet at high effort, enter the following,
+  with 02-indeed.txt in place of 02-linkedin.txt for an Indeed source:
+  ```
+  Check root/02-linkedin.txt against its template and fix any drift.
+  ```
+  Then enter:
+  ```
+  /verify
+  ```
+
+### Triage's item 2b names a rule of yours
+
+- To keep the rule, do nothing.
+- To change it, once the pass is done, in a new Claude Code thread on Opus
+  at high effort, enter the following, then say how the rule should change:
+  ```
+  Change the rule item 2b of run/05-triage.txt names, as I say below.
+  ```
+- Then, in a new Claude Code thread, enter:
+  ```
+  /commit
+  ```
+- At the next pass, run Step 1.
 
 ### A ledger row's notes don't start with a status token
 
