@@ -1,7 +1,7 @@
 # Job search runbook
 
-What to do to run a pass, step by step. Each command you type is in a code
-block of its own, ready to copy.
+What to do to run a pass, step by step. Each command you type, and each entry of one word, such as `Continue` or `@browser`, is inline, as code, in the sentence that says where to enter it. Each message you send is in a code
+block of its own, ready to copy, or inline, as code, in a table.
 
 ## The pass
 
@@ -23,10 +23,7 @@ To have another check each step as you go, see Checking a pass from another thre
 Don't set a model or effort for `/sweep`, `/save` or `/commit`.
 
 To commit a change to the playbook, RUNBOOK.md or a command, in a new Claude
-Code thread, enter:
-```
-/commit
-```
+Code thread, enter `/commit`.
 
 ## Running a pass from one thread
 
@@ -40,76 +37,34 @@ and reviews the pass at the end.
 1. Start it
    - Start a new Claude Code thread, in Auto mode.
    - Set the model and effort.
-   - Enter:
-     ```
-     /executioner
-     ```
+   - Enter `/executioner`.
      If you already know the pass should start at Step 1, or at Step 2, enter the `/executioner Scratch` or `/executioner Fresh` below in its place.
-   - Name the thread, where its message opens with a `/rename`. Enter that block, such as:
-     ```
-     /rename executioner
-     ```
+   - Name the thread, where its message opens with a `/rename`. Enter that command, such as `/rename executioner`.
      If it gives a `/rename` for the /executioner-guide thread, enter that one there, where you run one.
-   - If it gives `/model fable`, and your account has Fable, enter it in this thread:
-     ```
-     /model fable
-     ```
+   - If it gives `/model fable`, and your account has Fable, enter it in this thread.
    - Read where it says the pass stands.
-   - If it says Step 1 is not due, and one of Step 1's triggers applies, enter:
-     ```
-     /executioner Scratch
-     ```
-   - If it says Step 1 is due, and none of the triggers it names for it applies, such as a resume change that isn't a material revision, enter:
-     ```
-     /executioner Fresh
-     ```
+   - If it says Step 1 is not due, and one of Step 1's triggers applies, enter `/executioner Scratch`.
+   - If it says Step 1 is due, and none of the triggers it names for it applies, such as a resume change that isn't a material revision, enter `/executioner Fresh`.
      Where the pass has already started a step, either one leaves it unfinished and starts a new pass.
-   - If you want this pass's steps at their Maximum setting, enter:
-     ```
-     /executioner Maximum throughout
-     ```
+   - If you want this pass's steps at their Maximum setting, enter `/executioner Maximum throughout`.
    - Set the effort its message gives at the end, such as `high`.
-   - Then enter:
-     ```
-     /executioner Start
-     ```
+   - Then enter `/executioner Start`.
 2. Run each step it hands you
    - Do what its message says, in the thread it names. Its Pending line, above the effort at the end, gives the step in one line.
    - If it says a usage window stands at 80% or more, take one of the ways on it gives: start the step now, at its Recommended setting where it offers that, or after the reset.
-   - If it gives `/model opus`, for this thread's model near its weekly limit, and you choose to switch, enter it when you come back to this thread, before you set the effort:
-     ```
-     /model opus
-     ```
+   - If it gives `/model opus`, for this thread's model near its weekly limit, and you choose to switch, enter it when you come back to this thread, before you set the effort.
    - When that's done, come back to this thread and set the effort its message gives at the end, such as `high`.
-   - Then enter the Continue its message gives at the end, such as:
-     ```
-     /executioner Continue
-     ```
+   - Then enter the Continue its message gives at the end, such as `/executioner Continue`.
 3. When it says the steps are done
    - For its review of the pass, set the effort its message gives, as in
-     item 2, then enter:
-     ```
-     /executioner Continue
-     ```
-   - Or, to leave the review out this pass, enter:
-     ```
-     /executioner Skip
-     ```
+     item 2, then enter `/executioner Continue`.
+   - Or, to leave the review out this pass, enter `/executioner Skip`.
 4. When it proposes changes, during the pass or in its review
    - Read them, then set the effort its message gives, as in item 2.
-   - To make them all, enter:
-     ```
-     /executioner Approve
-     ```
+   - To make them all, enter `/executioner Approve`.
    - To make only some, enter `/executioner Approve` followed by their
-     numbers, and say why you leave out the others:
-     ```
-     /executioner Approve
-     ```
-   - To make none of them, enter `/executioner Decline` followed by why:
-     ```
-     /executioner Decline
-     ```
+     numbers, and say why you leave out the others.
+   - To make none of them, enter `/executioner Decline` followed by why.
    - Then do what its message says, as in item 2.
 5. To carry on a pass in a new thread, start it as in item 1.
 
@@ -124,29 +79,17 @@ Optional, alongside Running a pass from one thread. Runs in a Claude Code thread
 1. Start it
    - Start a new Claude Code thread, in Auto mode.
    - Set the model.
-   - Enter:
-     ```
-     /executioner-guide
-     ```
+   - Enter `/executioner-guide`.
    - Set the model where its reply names one, then the effort, as its reply opens by saying.
-   - Name the thread, where its reply opens with a `/rename`, or, where it says the names are the executioner's to settle, with the one the executioner's setup message gives for this thread. Enter that block, such as:
-     ```
-     /rename executioner-guide
-     ```
-2. After each step and the executioner's review of it, come back to this thread and enter:
-   ```
-   Continue
-   ```
+   - Name the thread, where its reply opens with a `/rename`, or, where it says the names are the executioner's to settle, with the one the executioner's setup message gives for this thread. Enter that command, such as `/rename executioner-guide`.
+2. After each step and the executioner's review of it, come back to this thread and enter `Continue`.
    Enter anything else here at any time, such as a problem you've seen, a question, or a change you want made.
 3. Do what its reply says, in the thread it names.
 
 ## Before the first pass
 
 1. Connect Chrome
-   - In any Claude Code thread, enter:
-     ```
-     /chrome
-     ```
+   - In any Claude Code thread, enter `/chrome`.
    - Check that it shows Status: Enabled and Extension: Installed.
 2. Set up the Chrome profile the extension runs in
    - Log in to LinkedIn.
@@ -155,10 +98,7 @@ Optional, alongside Running a pass from one thread. Runs in a Claude Code thread
    - File creation is on in your settings.
    - A Research thread accepts three attachments on one message.
 4. Note this computer's Chrome device ID, for the sweep
-   - In a new Claude Code thread on Sonnet at low effort, enter:
-     ```
-     @browser
-     ```
+   - In a new Claude Code thread on Sonnet at low effort, enter `@browser`.
    - If it asks which Chrome to use, choose the option that opens a confirmation screen in every connected Chrome, and in the Chrome on this computer, click Connect.
    - Then enter:
      ```
@@ -183,30 +123,18 @@ Run once. Run again only after one of these:
 | Maximum | Fable | Max |
 
 1. Save any ledger edits
-   - In any Claude Code thread, enter:
-     ```
-     /save
-     ```
+   - In any Claude Code thread, enter `/save`.
 2. Run setup
    - Start a new Claude Code thread.
    - Set the model and effort.
-   - Enter:
-     ```
-     /setup
-     ```
+   - Enter `/setup`.
    - Wait for it to finish.
    - If it stops on a file that failed twice:
      - Read both reports.
-     - Enter what to change. Or fix the file yourself, then enter:
-       ```
-       /verify
-       ```
+     - Enter what to change. Or fix the file yourself, then enter `/verify`.
 3. Read Part A item 4 in its reply.
 4. Save the files
-   - In any Claude Code thread, enter:
-     ```
-     /save
-     ```
+   - In any Claude Code thread, enter `/save`.
 
 ## Step 2 — Sweep
 
@@ -257,10 +185,7 @@ Runs in a claude.ai Research thread, then Claude Code.
    - Download the file it writes.
    - Move the download into the repo, replacing `run/03-results.txt`.
 3. Check the file
-   - In any Claude Code thread, enter:
-     ```
-     /sweep
-     ```
+   - In any Claude Code thread, enter `/sweep`.
    - If it reports a warning sign, act on it as the table below says.
 4. Continue the sweep, if /sweep says to
    - In the same claude.ai thread, turn Research on and set the step's model
@@ -278,10 +203,7 @@ Runs in a claude.ai Research thread, then Claude Code.
      Steps 3 and 3B, then come back to this item.
    - Wait for the report, then do items 2 and 3 again.
 5. Save the file
-   - In any Claude Code thread, enter:
-     ```
-     /save
-     ```
+   - In any Claude Code thread, enter `/save`.
 
 | Warning sign | What to do |
 | --- | --- |
@@ -303,10 +225,7 @@ Restore run/03-results.txt as it was in the last commit that changed run/05-tria
 Then start again from item 1, in a new claude.ai thread.
 
 Ask for a drift fix in a new Claude Code thread on Sonnet at high
-effort. Then, in the same thread, enter:
-```
-/verify
-```
+effort. Then, in the same thread, enter `/verify`.
 
 ## Step 2B — Link check
 
@@ -320,14 +239,8 @@ Runs in your Chrome, driven from Claude Code.
 1. Run the link check
    - Start a new Claude Code thread, in Auto mode.
    - Set the model and effort.
-   - Enter:
-     ```
-     @browser
-     ```
-   - Enter:
-     ```
-     /linkcheck
-     ```
+   - Enter `@browser`.
+   - Enter `/linkcheck`.
    - Wait for the DIFF CHECK verdict. PASS or REBUILT ends the step.
 2. If it stops and shows two FAIL verdicts
    - In a new Claude Code thread on Sonnet at low effort, enter:
@@ -348,41 +261,23 @@ Runs in your Chrome, driven from Claude Code.
 1. Run the search
    - Start a new Claude Code thread, in Auto mode.
    - Set the model and effort.
-   - Enter:
-     ```
-     @browser
-     ```
-   - Enter:
-     ```
-     /linkedin
-     ```
-   - If asked to log in to LinkedIn, do so, then enter:
-     ```
-     Continue
-     ```
+   - Enter `@browser`.
+   - Enter `/linkedin`.
+   - If asked to log in to LinkedIn, do so, then enter `Continue`.
    - Wait for the run to stop.
 2. Check the capture
-   - In the same thread, enter:
-     ```
-     /capture
-     ```
+   - In the same thread, enter `/capture`.
    - Wait for the CAPTURE CHECK verdict. If no verdict appears, repeat this
      item.
 3. If the verdict is FAIL, choose one:
-   - Re-run the failed searches. In the same thread, enter:
-     ```
-     Re-run
-     ```
+   - Re-run the failed searches. In the same thread, enter `Re-run`.
      When the run stops, go back to item 2.
    - Leave the gap this pass. In a new Claude Code thread on Sonnet at
      high effort, enter:
      ```
      Check root/02-linkedin.txt against its template and fix any drift.
      ```
-     Then enter:
-     ```
-     /verify
-     ```
+     Then enter `/verify`.
 
 ## Step 3B — Indeed
 
@@ -396,41 +291,23 @@ Runs in your Chrome, driven from Claude Code.
 1. Run the search
    - Start a new Claude Code thread, in Auto mode.
    - Set the model and effort.
-   - Enter:
-     ```
-     @browser
-     ```
-   - Enter:
-     ```
-     /indeed
-     ```
-   - If asked to sign out of Indeed, do so, then enter:
-     ```
-     Continue
-     ```
+   - Enter `@browser`.
+   - Enter `/indeed`.
+   - If asked to sign out of Indeed, do so, then enter `Continue`.
    - Wait for the run to stop.
 2. Check the capture
-   - In the same thread, enter:
-     ```
-     /capture
-     ```
+   - In the same thread, enter `/capture`.
    - Wait for the CAPTURE CHECK verdict. If no verdict appears, repeat this
      item.
 3. If the verdict is FAIL, choose one:
-   - Re-run the failed searches. In the same thread, enter:
-     ```
-     Re-run
-     ```
+   - Re-run the failed searches. In the same thread, enter `Re-run`.
      When the run stops, go back to item 2.
    - Leave the gap this pass. In a new Claude Code thread on Sonnet at
      high effort, enter:
      ```
      Check root/02-indeed.txt against its template and fix any drift.
      ```
-     Then enter:
-     ```
-     /verify
-     ```
+     Then enter `/verify`.
 
 ## Step 4 — Triage
 
@@ -442,17 +319,11 @@ Runs in Claude Code.
 | Maximum | Fable | Max |
 
 1. Save the pass so far
-   - In any Claude Code thread, enter:
-     ```
-     /save
-     ```
+   - In any Claude Code thread, enter `/save`.
 2. Run triage
    - Start a new Claude Code thread.
    - Set the model and effort.
-   - Enter:
-     ```
-     /triage
-     ```
+   - Enter `/triage`.
    - Wait for it to finish.
    - Keep this thread for Step 5.
 3. Read its reply
@@ -466,10 +337,7 @@ Runs in Claude Code.
    - If the ranking shows one of the triage problems under If something goes
      wrong, make its fix now.
 4. Save the triage
-   - In any Claude Code thread, enter:
-     ```
-     /save
-     ```
+   - In any Claude Code thread, enter `/save`.
 
 ## Step 5 — Apply
 
@@ -500,24 +368,15 @@ You, with Claude Code, in the triage thread.
    - When you want to tailor the resume or write a cover letter or note for
      a row, use its advice.
    - For a Tier 1 row, the advice is in item 3 of `run/05-triage.txt`.
-   - For any other row, in the triage thread, enter:
-     ```
-     @browser
-     ```
-   - Then enter `/advice` followed by the company and role of each:
-     ```
-     /advice
-     ```
+   - For any other row, in the triage thread, enter `@browser`.
+   - Then enter `/advice` followed by the company and role of each.
    - Check any advice marked "unread posting" against the posting before you
      use it.
 3. Add another role (optional)
    - A role you find on the company's own board, in triage's LEADS list or
      anywhere else can be added at any time until the next pass starts.
    - In the triage thread, or if you've closed it, in a new Claude Code
-     thread on Opus at medium effort, in Auto mode, enter:
-     ```
-     @browser
-     ```
+     thread on Opus at medium effort, in Auto mode, enter `@browser`.
    - Then enter this, followed by a line for each role with its URL, its
      status and your tier:
      ```
@@ -529,20 +388,14 @@ You, with Claude Code, in the triage thread.
      Make the tier check: give each ledger row you ranked into a different tier this pass's tier, unless it was at applied or skipped before this pass and still is, or its source is hand.
      ```
 5. Save the ledger
-   - In any Claude Code thread, enter:
-     ```
-     /save
-     ```
+   - In any Claude Code thread, enter `/save`.
 
 ## If something goes wrong
 
 ### Chrome asks permission at each new site
 
 - Start the step again in a new thread at the step's setting, in Auto
-  mode. Before the step's command, enter:
-  ```
-  @browser
-  ```
+  mode. Before the step's command, enter `@browser`.
 - For `/advice`, switch the triage thread to Auto mode instead, and enter
   `/advice` again with the roles it hadn't finished.
 - For roles you were adding in the triage thread, switch it to Auto mode
@@ -557,10 +410,7 @@ You, with Claude Code, in the triage thread.
 
 ### A browser run stops working partway
 
-- In the run's thread, enter:
-  ```
-  /chrome
-  ```
+- In the run's thread, enter `/chrome`.
 - Select Reconnect extension.
 - If it was `/advice` that stopped, enter `/advice` again with the same
   roles. Otherwise, enter:
@@ -575,20 +425,14 @@ You, with Claude Code, in the triage thread.
 ### /linkcheck stops before opening anything
 
 - If it says the file has uncommitted changes, in any Claude Code
-  thread, enter:
-  ```
-  /save
-  ```
+  thread, enter `/save`.
   Then start Step 2B again.
 - If it says the file already ends with a LINK CHECK block, run Step 2
   first.
 
 ### /setup or /triage says the ledger has uncommitted changes
 
-- If they're your status edits, in any Claude Code thread, enter:
-  ```
-  /save
-  ```
+- If they're your status edits, in any Claude Code thread, enter `/save`.
 - If a triage added them this pass, in a new Claude Code thread on
   Sonnet at low effort, enter:
   ```
@@ -605,10 +449,7 @@ You, with Claude Code, in the triage thread.
   ```
   Fix the ledger problems this review names, and change nothing else.
   ```
-- Then, in any Claude Code thread, enter:
-  ```
-  /save
-  ```
+- Then, in any Claude Code thread, enter `/save`.
 
 ### Triage ranks iOS or infrastructure full-stack roles too high
 
@@ -670,10 +511,7 @@ You, with Claude Code, in the triage thread.
   ```
   Check root/02-linkedin.txt against its template and fix any drift.
   ```
-  Then enter:
-  ```
-  /verify
-  ```
+  Then enter `/verify`.
 
 ### Triage's item 2b names a rule of yours
 
@@ -683,10 +521,7 @@ You, with Claude Code, in the triage thread.
   ```
   Change the rule item 2b of run/05-triage.txt names, as I say below.
   ```
-- Then, in a new Claude Code thread, enter:
-  ```
-  /commit
-  ```
+- Then, in a new Claude Code thread, enter `/commit`.
 - At the next pass, run Step 1.
 
 ### A ledger row's notes don't start with a status token
@@ -729,15 +564,9 @@ You, with Claude Code, in the triage thread.
   Fix the problems this CHANGE CHECK report names.
   ```
   Or fix the files yourself.
-- Then, in a new Claude Code thread, enter:
-  ```
-  /commit
-  ```
+- Then, in a new Claude Code thread, enter `/commit`.
 - To commit past a problem instead, in a new Claude Code thread,
-  enter this, followed by a note accepting the problem:
-  ```
-  /commit
-  ```
+  enter `/commit`, followed by a note accepting the problem.
 
 ### A prompt file has a section header ending in a dash
 
@@ -745,7 +574,4 @@ You, with Claude Code, in the triage thread.
   ```
   Check the root/02-* prompt files against their templates and fix any drift.
   ```
-- Then enter:
-  ```
-  /verify
-  ```
+- Then enter `/verify`.
