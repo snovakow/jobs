@@ -17,7 +17,7 @@ setting: if you are neither, stop and tell me to enter `/model opus`, or
 `/model fable`, and run `/advice` again. If no roles follow the command,
 ask me which. It reads each posting in Chrome: if the Claude in Chrome
 tools can't be loaded, don't connect or fail partway, stop and tell me to
-enter @browser and run `/advice` again.
+enter `@browser` and run `/advice` again.
 
 Answer this message, with the roles listed under it:
 

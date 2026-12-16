@@ -22,7 +22,7 @@ for the Maximum setting.
    stop and tell me to enter `/effort xhigh`, or `/effort max` for the
    Maximum setting, and run `/indeed` again.
 3. If the Claude in Chrome tools can't be loaded or don't connect, stop and
-   tell me to enter @browser and run `/indeed` again.
+   tell me to enter `@browser` and run `/indeed` again.
 4. Before any search, open https://ca.indeed.com/ and read the page header.
    Go ahead only when it shows a "Sign in" link, which is what Indeed shows
    a signed-out visitor. If it shows an account or profile menu, or you

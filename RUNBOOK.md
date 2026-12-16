@@ -1,7 +1,6 @@
 # Job search runbook
 
-What to do to run a pass, step by step. Each command you type, and each entry of one word, such as `Continue` or `@browser`, is inline, as code, in the sentence that says where to enter it. Each message you send is in a code
-block of its own, ready to copy, or inline, as code, in a table.
+What to do to run a pass, step by step. Each command you type, and each entry of one word, such as `Continue` or `@browser`, is inline, as code, in the sentence that says where to enter it. Each message you send is in a code block of its own, ready to copy, or inline, as code, in a table.
 
 ## The pass
 

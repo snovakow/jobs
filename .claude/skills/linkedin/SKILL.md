@@ -22,7 +22,7 @@ effort: xhigh effort, or Max effort for the Maximum setting.
    stop and tell me to enter `/effort xhigh`, or `/effort max` for the
    Maximum setting, and run `/linkedin` again.
 3. If the Claude in Chrome tools can't be loaded or don't connect, stop and
-   tell me to enter @browser and run `/linkedin` again.
+   tell me to enter `@browser` and run `/linkedin` again.
 4. Run the prompt below exactly as written, in Chrome. If LinkedIn shows a
    sign-in page, stop and ask me to log in, and carry on when I enter
    Continue.

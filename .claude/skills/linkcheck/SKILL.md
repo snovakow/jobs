@@ -22,7 +22,7 @@ for the Maximum setting.
    enter `/effort xhigh`, or `/effort max` for the Maximum setting, and run
    `/linkcheck` again.
 3. If the Claude in Chrome tools can't be loaded or don't connect, stop and
-   tell me to enter @browser and run `/linkcheck` again.
+   tell me to enter `@browser` and run `/linkcheck` again.
 4. Run the prompt below exactly as written, in Chrome.
 5. Then run the `diffcheck` skill and read its verdict:
    - PASS or REBUILT: show me its verdict and counts lines, and any
