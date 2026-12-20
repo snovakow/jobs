@@ -75,8 +75,8 @@ nothing else, and it is the one rewrite this skill makes: of unpushed
 commits only, and only on the user's answer. Note the hash the branch
 stood at first, since a soft reset to it restores those commits. Once any
 are taken back, every later stop gives `git reset --soft <that hash>` as
-the way to restore them, and the report gives the hash in place of
-`HEAD~<n>`.
+the way to restore them, in a code block of its own with the hash written
+out, ready to copy, and the report gives the hash in place of `HEAD~<n>`.
 
 A pass's files are /save's: `run/`, `root/ledger.csv`,
 `root/01-positioning.txt`, the `root/02-*` prompt files and
@@ -91,8 +91,11 @@ git status
 git diff --cached --stat
 ```
 
-Stop and say why if nothing is staged. When a pass's files are all that
-changed, say that /save commits them.
+Stop and say why if nothing is staged, and end that message with
+`Nothing new to commit`, alone in a paragraph of its own as its last line,
+so that this end shows as plainly as a complete run's `Done`. When a pass's
+files are all that changed, say that /save commits them, and have the last
+line say it too: `Nothing new to commit: /save commits a pass's files`.
 
 ## 2. Review
 
@@ -126,7 +129,8 @@ such as a file that looks accidental. Leave out anything that looks like a
 credential, as with a stray, and put it first in the report. The repository
 is public.
 
-If nothing is left once the strays are out, stop and say so.
+If nothing is left once the strays are out, stop and say so, with
+`Nothing new to commit` as the last line, as in step 1.
 
 Then run the `changecheck` skill. It reviews what is staged against the rest
 of the system, in a fresh context at Max effort. Read its last line:
@@ -221,7 +225,16 @@ accepted, and every file left uncommitted with the reason, a pass's files
 as left for /save. Then, for each commit in order: its short hash and
 subject, its description, and its files. Close by saying that nothing was
 pushed, and that `git reset --soft HEAD~<n>` undoes the run and leaves every
-change staged.
+change staged, giving that command in a code block of its own, ready to
+copy.
+
+Where the run is complete and successful, end the report with `Done`, alone
+in a paragraph of its own as the last line of the message: every planned
+commit is made, and step 5's `git status --short` lists only the files
+deliberately left out. The end of the thread then shows, without the report
+being read, that the run finished. Nothing follows the word, and no other
+message of the run carries it: one that asks, or that stops before the
+commits are made, whatever stopped it, closes on that instead.
 
 ## 7. After the report
 
