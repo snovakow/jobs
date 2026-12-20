@@ -20,7 +20,8 @@ for the Maximum setting.
    again. The effort is ${CLAUDE_EFFORT}. Below xhigh a run opens fewer
    pages than its prompt calls for, so if that is low, medium or high,
    stop and tell me to enter `/effort xhigh`, or `/effort max` for the
-   Maximum setting, and run `/indeed` again.
+   Maximum setting, and run `/indeed` again. Give `/model opus` or an
+   `/effort` command in a code block of its own, ready to copy.
 3. If the Claude in Chrome tools can't be loaded or don't connect, stop and
    tell me to enter `@browser` and run `/indeed` again.
 4. Before any search, open https://ca.indeed.com/ and read the page header.

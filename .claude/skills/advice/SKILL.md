@@ -14,10 +14,11 @@ Step 5's advice request in `root/00-playbook.txt`. It belongs in the
 thread that ran `/triage`: if this thread didn't, stop and tell
 me to go back to that one. It runs on Opus, or Fable for the Maximum
 setting: if you are neither, stop and tell me to enter `/model opus`, or
-`/model fable`, and run `/advice` again. If no roles follow the command,
-ask me which. It reads each posting in Chrome: if the Claude in Chrome
-tools can't be loaded, don't connect or fail partway, stop and tell me to
-enter `@browser` and run `/advice` again.
+`/model fable`, each in a code block of its own, ready to copy, and run
+`/advice` again. If no roles follow the command, ask me which. It reads
+each posting in Chrome: if the Claude in Chrome tools can't be loaded,
+don't connect or fail partway, stop and tell me to enter `@browser` and
+run `/advice` again.
 
 Answer this message, with the roles listed under it:
 

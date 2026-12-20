@@ -22,9 +22,10 @@ playbook, RUNBOOK.md or a command, is /commit's, and it was left as it was.
 
 Give me its result in a line or two: what it saved, or why it saved
 nothing, and anything it left for /commit. When the review flagged
-anything, show its lines after that, in full and as printed. Do nothing
-else. Run no other check, /verify included, and stage, commit, edit or push
-nothing yourself.
+anything, show its lines after that, in full and as printed. Where you pass
+on its command to undo the save, give it in a code block of its own, ready
+to copy. Do nothing else. Run no other check, /verify included, and stage,
+commit, edit or push nothing yourself.
 
 ## Result
 

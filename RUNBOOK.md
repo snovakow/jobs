@@ -1,6 +1,6 @@
 # Job search runbook
 
-What to do to run a pass, step by step. Each command you type, and each entry of one word, such as `Continue` or `@browser`, is inline, as code, in the sentence that says where to enter it. Each message you send is in a code block of its own, ready to copy, or inline, as code, in a table.
+What to do to run a pass, step by step. Each command with something after its name, such as `/executioner Start`, and each message you send, is in a code block of its own, ready to copy; a message in a table is inline, as code. Each command with nothing after its name, such as `/save`, and each entry of one word, such as `Continue` or `@browser`, is inline, as code, in the sentence that says where to enter it.
 
 ## The pass
 
@@ -38,32 +38,71 @@ and reviews the pass at the end.
    - Set the model and effort.
    - Enter `/executioner`.
      If you already know the pass should start at Step 1, or at Step 2, enter the `/executioner Scratch` or `/executioner Fresh` below in its place.
-   - Name the thread, where its message opens with a `/rename`. Enter that command, such as `/rename executioner`.
+   - Name the thread, where its message opens with a `/rename`. Enter that block, such as:
+     ```
+     /rename executioner
+     ```
      If it gives a `/rename` for the /executioner-guide thread, enter that one there, where you run one.
-   - If it gives `/model fable`, and your account has Fable, enter it in this thread.
+   - If it gives `/model fable`, and your account has Fable, enter it in this thread:
+     ```
+     /model fable
+     ```
    - Read where it says the pass stands.
-   - If it says Step 1 is not due, and one of Step 1's triggers applies, enter `/executioner Scratch`.
-   - If it says Step 1 is due, and none of the triggers it names for it applies, such as a resume change that isn't a material revision, enter `/executioner Fresh`.
+   - If it says Step 1 is not due, and one of Step 1's triggers applies, enter:
+     ```
+     /executioner Scratch
+     ```
+   - If it says Step 1 is due, and none of the triggers it names for it applies, such as a resume change that isn't a material revision, enter:
+     ```
+     /executioner Fresh
+     ```
      Where the pass has already started a step, either one leaves it unfinished and starts a new pass.
-   - If you want this pass's steps at their Maximum setting, enter `/executioner Maximum throughout`.
+   - If you want this pass's steps at their Maximum setting, enter:
+     ```
+     /executioner Maximum throughout
+     ```
    - Set the effort its message gives at the end, such as `high`.
-   - Then enter `/executioner Start`.
+   - Then enter:
+     ```
+     /executioner Start
+     ```
 2. Run each step it hands you
    - Do what its message says, in the thread it names. Its Pending line, above the effort at the end, gives the step in one line.
    - If it says a usage window stands at 80% or more, take one of the ways on it gives: start the step now, at its Recommended setting where it offers that, or after the reset.
-   - If it gives `/model opus`, for this thread's model near its weekly limit, and you choose to switch, enter it when you come back to this thread, before you set the effort.
+   - If it gives `/model opus`, for this thread's model near its weekly limit, and you choose to switch, enter it when you come back to this thread, before you set the effort:
+     ```
+     /model opus
+     ```
    - When that's done, come back to this thread and set the effort its message gives at the end, such as `high`.
-   - Then enter the Continue its message gives at the end, such as `/executioner Continue`.
+   - Then enter the Continue its message gives at the end, such as:
+     ```
+     /executioner Continue
+     ```
 3. When it says the steps are done
    - For its review of the pass, set the effort its message gives, as in
-     item 2, then enter `/executioner Continue`.
-   - Or, to leave the review out this pass, enter `/executioner Skip`.
+     item 2, then enter:
+     ```
+     /executioner Continue
+     ```
+   - Or, to leave the review out this pass, enter:
+     ```
+     /executioner Skip
+     ```
 4. When it proposes changes, during the pass or in its review
    - Read them, then set the effort its message gives, as in item 2.
-   - To make them all, enter `/executioner Approve`.
+   - To make them all, enter:
+     ```
+     /executioner Approve
+     ```
    - To make only some, enter `/executioner Approve` followed by their
-     numbers, and say why you leave out the others.
-   - To make none of them, enter `/executioner Decline` followed by why.
+     numbers, and say why you leave out the others:
+     ```
+     /executioner Approve
+     ```
+   - To make none of them, enter `/executioner Decline` followed by why:
+     ```
+     /executioner Decline
+     ```
    - Then do what its message says, as in item 2.
 5. To carry on a pass in a new thread, start it as in item 1.
 
@@ -80,7 +119,10 @@ Optional, alongside Running a pass from one thread. Runs in a Claude Code thread
    - Set the model.
    - Enter `/executioner-guide`.
    - Set the model where its reply names one, then the effort, as its reply opens by saying.
-   - Name the thread, where its reply opens with a `/rename`, or, where it says the names are the executioner's to settle, with the one the executioner's setup message gives for this thread. Enter that command, such as `/rename executioner-guide`.
+   - Name the thread, where its reply opens with a `/rename`, or, where it says the names are the executioner's to settle, with the one the executioner's setup message gives for this thread. Enter that block, such as:
+     ```
+     /rename executioner-guide
+     ```
 2. After each step and the executioner's review of it, come back to this thread and enter `Continue`.
    Enter anything else here at any time, such as a problem you've seen, a question, or a change you want made.
 3. Do what its reply says, in the thread it names.
