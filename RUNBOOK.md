@@ -490,6 +490,12 @@ You, with Claude Code, in the triage thread.
   ```
   Fix the ledger problems this review names, and change nothing else.
   ```
+- If it names a commit by its hash, in a new Claude Code thread on Sonnet
+  at medium effort, enter the following, then paste the review lines /save
+  showed:
+  ```
+  Name each commit these review lines flag by the subject, date and time they give, in place of its hash, and change nothing else.
+  ```
 - Then, in any Claude Code thread, enter `/save`.
 
 ### Triage ranks iOS or infrastructure full-stack roles too high

@@ -48,35 +48,42 @@ cherry-pick in progress, or a detached HEAD. Taking commits back or
 splitting them in the middle of one of those would tangle it.
 
 Then, before staging anything, list the commits that are not pushed, oldest
-first:
+first, each with its date, its subject and the files it changed:
 
 ```bash
-git log --format='%h %s' --reverse HEAD --not --remotes
+git log --reverse --date=short --format='%ad %s' --name-only HEAD --not --remotes
 ```
 
-If it lists any, see which can be taken back. A /save commit, which touches
-nothing but a pass's files (defined below), is never taken back, so only the
-commits listed after the last /save commit can be, or all of them when none
-is /save's. When the last commit listed is a /save commit, none can be: say
-so and go on. Otherwise ask before going on, with AskUserQuestion, naming
-each listed commit by hash and subject and marking /save's. The choices:
-leave them as they are and commit only the working tree; take back every
-commit that can be, so this run reviews their changes and commits them
+If it lists any, number them from 1 in that order, and see which can be
+taken back. A /save commit, which touches nothing but a pass's files
+(defined below), is never taken back, so only the commits listed after the
+last /save commit can be, or all of them when none is /save's. When the last
+commit listed is a /save commit, none can be: say so and go on. Otherwise
+ask before going on, with AskUserQuestion, naming each listed commit by its
+number, subject and date, never by its hash, and marking /save's. The
+choices: leave them as they are and commit only the working tree; take back
+every commit that can be, so this run reviews their changes and commits them
 again; or stop, so the user can push first and run again. Say in the
 question that to take back only some, the user chooses Other and types the
-hash of the last commit to keep: it and every commit listed before it stay
+number of the last commit to keep: it and every commit listed before it stay
 as they are, and those listed after it are taken back. When a /save commit
-is listed, the hash typed must be that of the last /save commit or of one
+is listed, the number typed must be that of the last /save commit or of one
 listed after it.
 
-Taking back is `git reset --soft <the last commit kept, or the pushed tip
-when none is kept>`. It leaves every change of those commits staged and
-nothing else, and it is the one rewrite this skill makes: of unpushed
-commits only, and only on the user's answer. Note the hash the branch
-stood at first, since a soft reset to it restores those commits. Once any
-are taken back, every later stop gives `git reset --soft <that hash>` as
-the way to restore them, in a code block of its own with the hash written
-out, ready to copy, and the report gives the hash in place of `HEAD~<n>`.
+Taking back is `git reset --soft HEAD~<n>`, `<n>` being how many commits are
+taken back, which leaves the branch at the last commit kept, or at the
+pushed tip when none is kept. It leaves every change of those commits staged
+and nothing else, and it is the one rewrite this skill makes: of unpushed
+commits only, and only on the user's answer. First note the hash the branch
+stands at, which `git rev-parse HEAD` prints, since a soft reset to it
+restores those commits. Once any are taken back, every later stop gives
+`git reset --soft <that hash>` as the way to restore them, in a code block
+of its own with the hash written out, ready to copy, and the report gives
+the hash in place of `HEAD~<n>`. That command is the one place this skill
+writes a hash, which CLAUDE.md allows in a command given to be copied and
+entered: nothing else names the commit the branch stood at once commits are
+taken back, since no branch holds it, and ORIG_HEAD holds it only until the
+next reset, which step 5's `git reset -q` is.
 
 A pass's files are /save's: `run/`, `root/ledger.csv`,
 `root/01-positioning.txt`, the `root/02-*` prompt files and
@@ -116,6 +123,10 @@ failures that cost real work:
   staged by mistake; /save runs it on every pass's commit.
 - **templates**: an appendix template or segment definition that changed
   without the 02-* prompt files built from it
+- **hashes**: a word of 7 to 40 hex characters, in a line the change adds,
+  that git resolves to a commit: a commit named by its hash, where CLAUDE.md
+  has it named by its subject and date, which the flag's line gives, with
+  its time
 
 Unstage every file the strays check names, with `git reset -q -- "<path>"`,
 and leave it out of every commit. Committed, a second ledger would split the
@@ -178,6 +189,13 @@ shows it):
 - **Kept public-safe**: a commit message outlives any later clean-up of the
   files it describes. Never name the employers, postings, pay or fit
   judgements in a pass, even when a change was prompted by one.
+- **No hash**: name another commit by its subject, in double quotes, and
+  its date, such as "Add /save for a pass's files, and a change check
+  before /commit" of 2026-10-19, and never by its hash, as CLAUDE.md says.
+  A rewrite of history changes the hash of every commit from the first one
+  it touches, and a later commit can correct a file but not a message.
+  Step 5 runs each message through the review's check for a hash before it
+  commits.
 - End with the co-author trailer this thread's instructions ask for, if
   any.
 
@@ -204,12 +222,22 @@ With several, unstage everything, then stage and commit each in turn:
 ```bash
 git reset -q
 git add -A -- <this commit's paths>
-git commit -F - <<'EOF'
+message=$(cat <<'EOF'
 <subject>
 
 <description>
 EOF
+)
+printf '%s\n' "$message" | python3 "${CLAUDE_SKILL_DIR}/scripts/review.py" --message \
+  && printf '%s\n' "$message" | git commit -F -
 ```
+
+Every message, a single commit's too, goes through the review's message
+check first, as the block's last two lines have it, and is committed only
+where the check flags nothing. It flags a word of the message that git
+resolves to a commit, which is a commit named by its hash. Reword a flagged
+message to name that commit by its subject and date, which the flag's line
+gives ahead of its time, and run those lines again.
 
 `git add -A -- <path>` stages deletions as well as edits. If a hook rejects
 a commit, fix the cause and commit again rather than bypassing it.
@@ -222,7 +250,7 @@ belongs.
 
 Lead with the review's flags, if any, any change check problem my notes
 accepted, and every file left uncommitted with the reason, a pass's files
-as left for /save. Then, for each commit in order: its short hash and
+as left for /save. Then, for each commit in order: its
 subject, its description, and its files. Close by saying that nothing was
 pushed, and that `git reset --soft HEAD~<n>` undoes the run and leaves every
 change staged, giving that command in a code block of its own, ready to

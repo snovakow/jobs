@@ -43,3 +43,11 @@ A job search run as a playbook of prompts, with Claude Code as home base.
   change it did not make, or a second run in a row with no `CHANGE CHECK`
   line, and names each when it hands over `/commit`. `/verify` is Step 1B's
   check of the files setup writes, never a check to run before a commit.
+- A commit is named by its subject and date, never by its hash, wherever it
+  is written down: a file, a commit message, a message to me. Where a later
+  thread has to find the commit again, its time goes with the date. A rebase,
+  or any other rewrite of history, changes the hash of every commit from the
+  first one it touches, so a hash written down stops naming anything. A hash
+  goes only where git needs one within a single run: inside a script, or in a
+  command given to be copied and entered, such as the `git reset --soft` with
+  which /commit restores commits it took back.

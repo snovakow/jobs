@@ -3,11 +3,14 @@
 
 With no arguments, compares what is staged with HEAD. With two revisions,
 compares the second commit with the first, which is how these checks can be
-run against the repository's history. Prints one line per check and exits 1
+run against the repository's history. With --message, checks a commit
+message read from stdin instead, for the one thing a message can get wrong
+here: a commit named by its hash. Prints one line per check and exits 1
 when anything is flagged. It only reads from git; it changes nothing.
 
     review.py
     review.py BASE TARGET
+    review.py --message < MESSAGE
 """
 
 import collections
@@ -39,6 +42,9 @@ BUILT_FROM = {
     "segment definitions": "root/02-*.txt",
 }
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+# A word that could be a commit's hash, short or whole. Thread ids, job keys
+# and posting ids look the same, so only git can say which one is.
+HEX = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{7,40}(?![0-9A-Za-z])")
 
 flagged = []
 
@@ -268,7 +274,93 @@ def check_templates(base, target, touched):
            followed)
 
 
+def added_lines(base, target):
+    """(path, line number, text) for each line the change adds to a text
+    file. A binary file has no lines to add."""
+    args = ["-c", "core.quotepath=off", "diff", "-U0", "--no-color",
+            "--no-ext-diff", "--no-renames"]
+    args += ["--cached", base] if target == "" else [base, target]
+    lines = git(*args).decode("utf-8", "replace").split("\n")
+    found, path, number, old_left, new_left = [], None, 0, 0, 0
+    for text in lines:
+        if old_left or new_left:
+            # Inside a hunk, where a line of the file may itself start "+++".
+            if text.startswith("+"):
+                if path is not None:
+                    found.append((path, number, text[1:]))
+                number += 1
+                new_left -= 1
+            elif text.startswith("-"):
+                old_left -= 1
+            continue
+        hunk = re.match(r"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", text)
+        if hunk:
+            old_left = int(hunk.group(1) or 1)
+            number = int(hunk.group(2))
+            new_left = int(hunk.group(3) or 1)
+        elif text.startswith("+++ "):
+            name = text[4:].rstrip("\t")
+            path = name[2:] if name.startswith("b/") else None
+    return found
+
+
+def commits_named(words):
+    """Those of these words that git resolves to a commit, each with that
+    commit's subject, date and time, in the form the executioner records a
+    commit a later pass has to find. One call of git takes them all."""
+    words = sorted(set(words))
+    if not words:
+        return {}
+    asked = "".join(f"{word}^{{commit}}\n" for word in words).encode()
+    answers = subprocess.run(
+        ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"],
+        input=asked, capture_output=True, check=True).stdout.decode()
+    ids = {}
+    for word, answer in zip(words, answers.splitlines()):
+        fields = answer.split()
+        if len(fields) == 2 and fields[1] == "commit":
+            ids[word] = fields[0]
+    if not ids:
+        return {}
+    log = git("log", "--no-walk=unsorted", "--date=format:%Y-%m-%d %H:%M:%S",
+              "--format=%H%x09%ad%x09%s", *sorted(set(ids.values())))
+    known = {}
+    for entry in log.decode("utf-8", "replace").splitlines():
+        commit, when, subject = entry.split("\t", 2)
+        known[commit] = f'"{subject}" of {when}'
+    return {word: known[commit] for word, commit in ids.items()}
+
+
+def check_hashes(lines, where):
+    """lines are (place, text) pairs; where says what they are lines of."""
+    named = commits_named(word for _, text in lines
+                          for word in HEX.findall(text))
+    hits = [f"{place}: {word} is {named[word]}" for place, text in lines
+            for word in HEX.findall(text) if word in named]
+    if hits:
+        flag("hashes", f"{count(len(hits), 'word')} naming a commit by its "
+             f"hash in {where}: each line below gives the commit's subject, "
+             "date and time, to name it by instead", hits)
+    else:
+        ok("hashes", f"no commit named by its hash in {where}")
+
+
+def result():
+    if flagged:
+        print(f"result: {len(flagged)} flagged ({', '.join(flagged)})")
+        return 1
+    print("result: nothing flagged")
+    return 0
+
+
 def main(argv):
+    if argv[1:] == ["--message"]:
+        message = sys.stdin.read().splitlines()
+        print("review: a commit message from stdin, "
+              f"{count(len(message), 'line')}")
+        check_hashes([(f"line {n}", text)
+                      for n, text in enumerate(message, 1)], "the message")
+        return result()
     if len(argv) == 3:
         base, target = argv[1], argv[2]
         described = f"{target} against {base}"
@@ -288,11 +380,10 @@ def main(argv):
     check_strays(changed)
     check_ledger(base, target, touched)
     check_templates(base, target, touched)
-    if flagged:
-        print(f"result: {len(flagged)} flagged ({', '.join(flagged)})")
-        return 1
-    print("result: nothing flagged")
-    return 0
+    added = added_lines(base, target)
+    check_hashes([(f"{path}:{number}", text) for path, number, text in added],
+                 count(len(added), "added line"))
+    return result()
 
 
 if __name__ == "__main__":
