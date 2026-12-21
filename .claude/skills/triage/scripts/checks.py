@@ -77,7 +77,7 @@ def without(path, base):
     last commit already holds this pass's copy."""
     if base and git("cat-file", "-e", f"{base.decode()}:{path}") is not None:
         return ("in a new thread on Sonnet at low effort, enter: Restore "
-                f"{path} as it was in commit {base.decode()[:7]}.")
+                f"{path} as it was in the last commit that changed {TRIAGE}.")
     return f"delete {path}."
 
 

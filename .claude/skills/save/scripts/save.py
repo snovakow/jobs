@@ -286,8 +286,7 @@ def save(commit):
     # The real index still holds the old entries for these paths: bring them
     # up to the new commit, which is what the working tree holds.
     git("reset", "-q", "--", *PASS)
-    short = git("log", "-1", "--format=%h").stdout.strip()
-    print(f"\nSaved {short}, with {listed(paths)}:\n\n{message}")
+    print(f"\nSaved {listed(paths)}:\n\n{message}")
     if others:
         print(f"Left for /commit: {listed(others)}.")
     print("Nothing was pushed. To undo it, enter: git reset --soft HEAD~1")

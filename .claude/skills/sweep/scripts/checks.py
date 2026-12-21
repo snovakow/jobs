@@ -126,8 +126,8 @@ def main():
         source = (f"no last pass: {PROMPT} has uncommitted changes, so no "
                   "earlier sweep counts until it is committed.")
     elif last:
-        source = (f"the last pass's sweep is its file committed {last[0]} "
-                  f"({last[1]}), before its link check.")
+        source = (f"the last pass's sweep is its file committed {last[0]}, "
+                  f'in "{last[1]}", before its link check.')
     else:
         source = ("no last pass to compare: no triaged pass has a sweep "
                   f"among the {counted()}.")

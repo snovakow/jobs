@@ -181,18 +181,19 @@ def short(texts):
 
 def passes():
     """The sweep's file of each pass since root/02-sweep.txt last changed,
-    the newest pass first, as (date, commit, text, triaged), where triaged
-    is False for the pass not triaged yet. None while root/02-sweep.txt has
+    the newest pass first, as (date, subject, text, triaged), the date and
+    subject being those of the commit that holds the file, and triaged False
+    for the pass not triaged yet. None while root/02-sweep.txt has
     uncommitted changes."""
     if git("status", "--porcelain", "--", PROMPT):
         return None
-    log = git("log", "--format=%x00%H %ad", "--date=short", "--name-only",
+    log = git("log", "--format=%x00%H %ad %s", "--date=short", "--name-only",
               "--", RESULTS, TRIAGE, PROMPT) or b""
     current = {"triaged": False, "file": None}
     groups = [current]
     for entry in log.decode().split("\x00")[1:]:
         head, *names = [l for l in entry.split("\n") if l.strip()]
-        commit, date = head.split()
+        commit, date, subject = (head.split(" ", 2) + [""])[:3]
         if TRIAGE in names:
             current = {"triaged": True, "file": None}
             groups.append(current)
@@ -200,7 +201,7 @@ def passes():
             data = git("show", f"{commit}:{RESULTS}")
             text = data.decode("utf-8", "replace") if data else ""
             if text and not ends_with_link_check(text):
-                current["file"] = (date, commit[:7], text)
+                current["file"] = (date, subject, text)
         if PROMPT in names:
             break
     return [(*group["file"], group["triaged"]) for group in groups

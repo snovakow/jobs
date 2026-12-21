@@ -96,9 +96,10 @@ def sweeps():
         note("Note", f"{RESULTS} has uncommitted changes, so a sweep it "
              "holds counts nothing until it is committed.")
     keep = max([round_of(texts, code) for code in marked] + [2])
-    for (date, commit, text, _) in found[:keep][::-1]:
+    for (date, subject, text, _) in found[:keep][::-1]:
         print()
-        print(f"CLOSING NOTES — the sweep's file committed {date} ({commit})")
+        print(f"CLOSING NOTES — the sweep's file committed {date}, in "
+              f'"{subject}"')
         # Research may leave a paragraph on one line; only those get wrapped.
         for line in (notes_of(text) or "(none)").split("\n"):
             body = line.lstrip()
